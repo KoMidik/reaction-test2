@@ -1,0 +1,443 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #9BD0F5 0%, #8EBBFA 25%, #9BA1F5 50%, #AD9EF6 75%, #C09BF5 100%);
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.home-page {
+    overflow-x: auto;           /* добавляем прокрутку на узких экранах */
+}
+.home-page h1{
+    font-size: 2.8em;
+}
+canvas{
+    max-width: 100%;
+    border: 2px solid rgba(29, 4, 129, 1);
+    border-radius: 10px;
+    margin: 0px auto;
+    box-shadow: 0px 15px 20px rgba(29, 4, 129, 0.1);
+}
+.navbar{
+    background: linear-gradient(135deg, #4c0099 0%, #3100a2 33%, 	#4500e2 66%, #b266ff 100%);
+    padding: 15px 20px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    display:flex;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    align-items: center;
+    color: #ffffff;
+}
+.logo{
+    font-size: 1.5em;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    color: #ffffff;
+    font-weight: bold;
+}
+.logo:hover{
+    transform: scale(1.05)
+}
+.nav-links a{
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin: 24px;
+    color: #ffffff;
+    padding:8px 12px;
+    font-weight:bold;
+}
+.nav-links a:hover{
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+}
+.main-content{
+    margin:0 auto;
+    max-width: 1200px;
+    padding: 20px 5%;
+    flex: 1 0 auto;
+}
+.liderboard {
+    border-collapse: collapse;
+    margin: 30px 0px;
+    border-radius: 20px 20px 0px 0px;
+    overflow: hidden;
+    box-shadow: 0 5px 7px rgba(29, 4, 129, 0.1);
+    width: 100%;
+    min-width: 400px;
+    font-size: 1.2em;           /* увеличиваем базовый шрифт таблицы */
+    min-width: 1000px;          /* минимальная ширина в 2,5 раза от 400px */
+}
+.liderboard thead {
+    background: linear-gradient(135deg, #4c0099 0%, #3100a2 33%, 	#4500e2 66%, #b266ff 100%);
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+}
+.liderboard th{
+    padding: 32px; 
+    font-size: 1.1em;
+}
+.liderboard td{
+    text-align: center;
+    padding: 13px;
+}
+.liderboard tbody tr{
+    background-color:#f0f4f8;
+}
+.liderboard tbody tr:nth-of-type(2n){
+    background-color:#e6ecf1;
+}
+.btn{
+    display: inline-block;
+    padding: 18px 45px;
+    font-size: 1.3em;
+    text-decoration: none;
+    background: linear-gradient(135deg, #8516f4 0%, #3100a2 33%, 	#4500e2 66%, #b266ff 100%);
+    color:#ffffff;
+    border-radius: 40px;
+    font-weight: 700;
+    text-align:center;
+    transition: all 0.4 ease;
+    box-shadow: 0 6px 0px rgba(29, 4, 129, 1);
+    outline: none;
+    border:0;
+    margin: 10px;
+}
+.btn:hover{
+    transform: translate(-3px) scale(1.03);
+    box-shadow: 0 9px 0px rgba(29, 4, 129, 1);
+}
+.btn:active {
+    transform: translatey(4px);
+    box-shadow: 0 3px 0px rgba(29, 4, 129, 1);
+}
+.cta{
+    text-align:center;
+    margin: 50px 0px;
+}
+.footer{
+    background-color:rgba(23, 23, 33, 1);
+    color: #ffffff;
+    padding:20px;
+    text-align: center;
+
+}
+.game-container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5px;
+}
+.game-header{
+    text-align:center;
+    font-size: 2.3em;
+}
+
+/* Уменьшаем текст заголовка и подзаголовка на страницах игр */
+.game-header h2 {
+    font-size: 1.8rem;      /* было ~36px, станет ~29px */
+    margin: 0.2rem 0;       /* стандартный margin ~1em (16–20px) уменьшен до ~3–4px */
+}
+
+.game-header p {
+    font-size: 1.2rem;      /* было ~36px, станет ~19px */
+    margin: 0.2rem 0;
+}
+
+/* Исправленное правило .game-section (убрана рамка) */
+.game-section{
+    text-align:center;
+    font-size: 1.5em;
+    /* border: 1px solid rgba(29, 4, 129, 1); */   /* 07_03_ПРАВКА: убрали рамку */
+    /* border-radius: 50px; */   /* 07_03_ПРАВКА: убрали рамку */
+    /* box-shadow: 0px 15px 20px rgba(29, 4, 129, 0.1);   /* 07_03_ПРАВКА: убрали рамку */
+    padding: 10px;
+    
+}
+.game-section a{
+    text-decoration: none;
+    color:rgba(29, 4, 129, 0.8);
+    font-weight: bold;
+}
+
+/* 07_03_ПРАВКА: контейнер для canvas и статуса */
+.game-row {
+    display: flex;          /* выстраиваем дочерние элементы в ряд */
+    flex-direction: row;    /* это значение по умолчанию, можно не писать, но для ясности оставим */
+    align-items: flex-start; /* выравниваем по верхнему краю, чтобы блоки не тянулись по высоте */
+    gap: 20px;              /* отступ между canvas и статусом */
+    flex-wrap: wrap;        /* если на маленьком экране не поместятся в ряд, переносим на новую строку */
+    margin: 20px
+}
+
+/* Оформляем блок статуса */
+#status {
+    background-color: rgba(255, 255, 255, 0.8); /* лёгкий фон для читаемости */
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 200px;       /* минимальная ширина, чтобы текст не сжимался слишком сильно */
+    font-size: 1.2em;
+    box-shadow: 0 5px 10px rgba(29,4,129,0.2);
+    white-space: pre-line;  /* сохраняем переносы строк (они у нас есть в тексте статуса) */
+    margin: 0px auto;
+}
+
+.icon{
+    font-size: 5em;
+    margin-bottom: 20px;
+}
+.form-container{
+    max-width:500px;
+    box-shadow: 0px 15px 20px rgba(29, 4, 129, 0.1);
+    font-size: 1.7em;
+    text-align: center;
+    border-radius: 20px;
+    background-color: #f8f8fa;
+    margin: 0 auto;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+.form-container a{
+    font-size: 1em;
+    text-decoration: none;
+    color:rgba(29, 4, 129, 0.8);
+    font-weight: bold;
+}
+.form-group{
+    margin: 0 auto 1.5rem;
+    text-align: left;
+    width:90%;
+    max-width: 400px;
+}
+.form-group label{
+    margin: 17px;
+    font-size: 0.9em;
+}
+.form-group input{
+    width:100%;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    font-size: 0.9em;
+    border-radius: 15px;
+    border: 2px solid #a2a2a5;
+    background-color: white;
+    transition: all 0.25s ease;
+}
+.form-group input:hover{
+    
+    border-color:#4500e2;
+}
+.form-group input:focus{
+    outline: none;
+    border-color:#3f08bf;
+    box-shadow: 0px 0px 15px  rgba(29, 4, 129, 0.1); ;
+}
+
+/* 06_03_ПРАВКА: стили для карточек меню */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 20px;
+    margin-top: 30px;
+    width: 860px;          /* ровно под 4 карточки */
+    margin-left: auto;     /* центрирование */
+    margin-right: auto;    /* центрирование */
+}
+
+/* 07_03_ПРАВКА: увеличиваем высоту карточек, меняем направление flex, уменьшаем текст */
+.card {
+    display: flex;
+    flex-direction: column;    /* текст над смайликом */
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 250px;             /* новая высота (примерно +70%) */
+    background: linear-gradient(135deg, #f0f4ff, #ffffff);
+    border: 2px solid #4c0099;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(29, 4, 129, 0.2);
+    text-decoration: none;
+    color: #1d008f;
+    font-weight: bold;
+    font-size: 1em;            /* уменьшенный текст */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(29, 4, 129, 0.3);
+}
+
+/* 07_03_ПРАВКА: стили для неактивных карточек (в разработке) */
+.card-disabled {
+    background: #cccccc;           /* серый фон */
+    opacity: 0.7;                  /* полупрозрачность */
+    color: #555;                   /* тёмно-серый текст */
+    border-color: #888;            /* цвет рамки */
+    pointer-events: none;          /* делаем некликабельными */
+}
+
+.card-disabled:hover {
+    transform: none;                /* отключаем поднятие */
+    box-shadow: 0 8px 15px rgba(29, 4, 129, 0.2); /* оставляем обычную тень */
+}
+
+/* 07_03_ПРАВКА: стиль для крупного смайлика */
+.card-emoji {
+    font-size: 3em;    /* большой смайлик */
+    line-height: 1;     /* убираем лишние отступы */
+}
+
+/* 07_03_ПРАВКА: небольшой отступ для текста, чтобы не прилипал к смайлику */
+.card-text {
+    margin-bottom: 8px;
+}
+
+
+/* 09_03_ПРАВКА: стили для блока звуковых примеров (уже были добавлены ранее) */
+.sound-samples {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 250px;
+    font-size: 0.5em;
+    box-shadow: 0 5px 10px rgba(29,4,129,0.2);
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin: 20px auto;
+}
+
+.sound-sample {
+    flex: 1 1 0;               /* растягиваются равномерно, базовая ширина 0 */
+    min-width: 0;              /* разрешаем сжиматься меньше содержимого для переноса текста */
+    background: linear-gradient(135deg, #e0e0ff, #f0f0ff);
+    border: 2px solid #4c0099;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    width: auto;
+}
+
+
+@media(max-width:768px){
+    .navbar{
+        flex-direction: column;
+        padding:10px;
+        font-size:0.8em;
+        text-align:center;
+    }
+    .liderboard{
+        font-size:0.8em;
+        min-width: unset;
+        overflow-x:auto;
+    }
+    .home-page h1{
+        text-align:center;
+    }
+    .form-container{
+        padding: 1rem;
+    }
+    .form-container h2{
+        font-size: 1,5rem;
+        word-break: break-word;
+    }
+    .btn {
+        width: auto;
+        font-size: 1.5rem;
+    }
+}
+
+/* ========== АДАПТИВНЫЕ ПРАВКИ ДЛЯ СТРАНИЦ ИГР (game, game2) ========== */
+body.game-page .game-header {
+    margin-bottom: 0.2rem;
+}
+
+body.game-page .game-row {
+    margin: 10px;
+    gap: 10px;
+    justify-content: center;  /* центрируем содержимое на больших экранах */
+}
+
+body.game-page #game {
+    max-width: min(500px, 80vh);   /* не больше 500px и не больше 80% высоты окна */
+    max-height: min(500px, 80vh);
+    width: auto;
+    height: auto;
+}
+
+body.game-page #status {
+    padding: 10px;
+    font-size: 1rem;
+    min-width: 180px;
+    flex: 1 1 auto;               /* позволяет блоку расти, но не сжиматься слишком сильно */
+}
+
+body.game-page .sound-samples {
+    padding: 8px 10px;
+    margin: 10px auto;
+    font-size: 0.9rem;            /* комфортный размер для любых экранов */
+    max-width: 600px;              /* чтобы на широких экранах не растягивалось */
+}
+
+/* Дополнительная настройка для очень высоких экранов (24 дюйма и более) */
+@media (min-height: 900px) {
+    body.game-page .main-content {
+        display: flex;
+        align-items: center;       /* вертикальное центрирование всего содержимого */
+    }
+    body.game-page .game-container {
+        width: 100%;
+    }
+}
+
+/* На очень низких экранах дополнительно уменьшаем элементы */
+@media (max-height: 700px) {
+    body.game-page .game-header h2 {
+        font-size: 1.5rem;
+        margin: 0;
+    }
+    body.game-page .game-header p {
+        font-size: 1rem;
+        margin: 0;
+    }
+    body.game-page .btn {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+    }
+    body.game-page .sound-samples {
+        font-size: 0.8rem;
+        padding: 5px 8px;
+    }
+}
+
+/* ========== ВЫРАВНИВАНИЕ ШИРИНЫ sound-samples ПО game-row ========== */
+body.game-page .game-content-wrapper {
+    width: fit-content;        /* ширина подстраивается под содержимое */
+    margin: 0 auto;            /* центрирование на странице */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;      /* дочерние элементы растягиваются по ширине */
+}
+
+body.game-page .game-content-wrapper .game-row {
+    width: auto;               /* ширина определяется контентом (canvas + status) */
+    margin: 0;                 /* убираем лишние отступы, так как обёртка уже центрирует */
+}
+
+body.game-page .game-content-wrapper .sound-samples {
+    width: 100%;               /* растягиваем на всю ширину родителя */
+    margin: 10px 0 0 0;        /* небольшой отступ сверху */
+    max-width: none;           /* отменяем предыдущее ограничение, чтобы блок мог быть шире */
+}

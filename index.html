@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head lang="en">
+        <meta charset="UTF-8">
+        <title>reaction_test</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <a class="logo" href="index.html"> ReactionTest </a>
+            <div class="nav-links">
+                <a href="game_menu.html">Тесты</a>
+                <a href="index.html"> Рекорды </a>
+                <a href="login.html"> Войти</a>
+            </div>
+        </nav>
+        <main class="main-content">
+            <div class="home-page">
+                <h1>Таблица рекордов</h1>
+                <table class="liderboard">
+                    <thead>
+                        <tr>
+                            <th> Игрок </th>
+                            <th> Рекорд (мс)</th>
+                            <th> Удачно </th>        <!-- 09_03_ПРАВКА_бэк -->
+                            <th> Фальшстарты </th>   <!-- 09_03_ПРАВКА_бэк -->
+                            <th> Ошибки </th>        <!-- 09_03_ПРАВКА_бэк -->
+                            <th> Дата </th>   <!-- 07_03_ПРАВКА: новый столбец -->
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable">
+                        
+                    </tbody>
+                </table>
+                <div class="cta">
+                    <a class="btn" href="game_menu.html"> Тесты</a>
+                </div>
+            </div>
+        
+        </main>
+        <footer class="footer">
+            <p> ©ReactionTest. Обучение.</p>
+        </footer>
+        <script src="js/config.js"></script>
+        <script src="js/results.js"></script>
+    </body>
+</html>

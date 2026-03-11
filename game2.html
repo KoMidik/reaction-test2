@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head lang="en">
+        <meta charset="UTF-8">
+        <title>Слуховая реакция</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body class="game-page">   <!-- класс для адаптивных стилей -->
+        <nav class="navbar">
+            <a class="logo" href="index.html">ReactionTest</a>
+            <div class="nav-links">
+                <a href="game_menu.html">Тесты</a>
+                <a href="index.html"> Рекорды </a>
+                <a href="login.html"> Войти</a>
+            </div>
+        </nav>
+        <main class="main-content">
+            <article class="game-container">
+                <header class="game-header">
+                    <h2>Тест на реакцию (слух) 🎮️</h2>
+                    <p>Тренируйте скорость реакции на звук</p>
+                </header>
+                <section class="game-section">
+                    <!-- Обёртка для выравнивания ширины -->
+                    <div class="game-content-wrapper">
+                        <div class="game-row">
+                            <canvas id="game" width="500" height="500"></canvas>
+                            <div id="status" class="game-section"></div>
+                        </div>
+                        <div class="sound-samples">
+                            <div id="green-sound-sample" class="sound-sample">Услышишь ЭТОТ▶️ звук – кликай!</div>
+                            <div id="red-sound-sample" class="sound-sample">Услышишь ЭТОТ🔊 звук – НЕ кликай!</div>
+                        </div>
+                    </div>
+                    <button class="btn" type="button" id="button">Начать игру</button>
+                    <script src="js/game2.js"></script>
+                    <script src="js/samples.js"></script>
+                </section>
+            </article>
+        </main>
+        <footer class="footer">
+            <p> ©ReactionTest. Обучение.</p>
+        </footer>
+        <script src="js/config.js"></script>
+    </body>
+</html>
